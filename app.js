@@ -59,7 +59,7 @@ function toggleUI(){menuVisible=!menuVisible;document.body.classList.toggle('ui-
 $('hideUI').onclick=toggleUI;
 $('closePanel').onclick=()=>$('panel').hidden=true;
 $('enterVR').onclick=async()=>{try{if(!navigator.xr)throw Error('Este navegador no ofrece WebXR. Prueba un navegador compatible en un visor VR y usa HTTPS.');const supported=await navigator.xr.isSessionSupported('immersive-vr');if(!supported)throw Error('No hay un visor/runtime WebXR inmersivo disponible. El emulador de mandos por sí solo no crea un visor VR.');const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking']});await renderer.xr.setSession(session);$('vrStatus').textContent='VR conectada';$('help').hidden=true;}catch(e){$('vrStatus').textContent='VR no disponible';$('error').hidden=false;$('error').textContent=e.message;setTimeout(()=>$('error').hidden=true,7000)}};
-$('stage').addEventListener('click',()=>{if(!renderer.xr.isPresenting&&document.pointerLockElement!==canvas&&!event.target.closest('button,a,.panel'))canvas.requestPointerLock?.()});
+$('stage').addEventListener('click',(event)=>{if(!renderer.xr.isPresenting&&document.pointerLockElement!==canvas&&!event.target.closest('button,a,.panel'))canvas.requestPointerLock?.()});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas});
 document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.25,Math.min(1.25,pitch-e.movementY*.0022));camera.rotation.set(pitch,yaw,0,'YXZ')});
 document.addEventListener('keydown',e=>{if(e.code==='Tab'){e.preventDefault();toggleUI();return}keys.add(e.code)});
