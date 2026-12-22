@@ -36,7 +36,8 @@ function createRoom(){
  box(roomGroup,'monitor body',0,2.05,-2.85,2.35,1.42,.13,mats.black);
  const screen=box(roomGroup,'PC display',0,2.05,-2.77,2.18,1.25,.025,mat(0x102f54));screen.material=new THREE.MeshBasicMaterial({map:makeTextTexture('NanoXR PC','Windows-style spatial desktop · Apps · Browser · GitHub')});
  box(roomGroup,'monitor stand',0,1.3,-2.85,.18,.45,.18,mat(0x66798e));
- box(roomGroup,'keyboard',0,1.16,-1.85,1.4,.05,.42,mat(0x151e2a));\n const testCube=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),[0xff765e,0x59d7ed,0x9be879,0xf0c76a,0xa58cff,0x65a9ff].map(c=>mat(c)));testCube.name='NanoXR Test Cube';testCube.position.set(0,1.72,-1.95);testCube.castShadow=true;roomGroup.add(testCube);
+ box(roomGroup,'keyboard',0,1.16,-1.85,1.4,.05,.42,mat(0x151e2a));
+ const testCube=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),[0xff765e,0x59d7ed,0x9be879,0xf0c76a,0xa58cff,0x65a9ff].map(c=>mat(c)));testCube.name='NanoXR Test Cube';testCube.position.set(0,1.72,-1.95);testCube.castShadow=true;roomGroup.add(testCube);
  // TV and console on right side
  box(roomGroup,'TV body',4.7,2.2,-2.7,3.3,2,.16,mats.black);
  const tv=box(roomGroup,'TV display',4.7,2.2,-2.6,3.12,1.82,.025,mat(0x103b59));tv.material=new THREE.MeshBasicMaterial({map:makeTextTexture('NANOXR TV','Console connected · Spatial entertainment')});
