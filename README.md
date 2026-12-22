@@ -1,49 +1,34 @@
-# NanoXR-Demo
+# NanoXR OS
 
-Interactive playground for the public [NanoXR engine](https://github.com/anyelo888ra-ux/NanoXR).
+A browser-based virtual home built with the NanoXR WebGL2 / WebXR engine.
 
 ## Live demo
-Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main → /(root)**.
+https://anyelo888ra-ux.github.io/NanoXR-Demo/
 
-## Features
-- Real WebGL2 animated 3D scene.
-- Ultra Low / Low / Medium / High quality presets.
-- Adaptive render-resolution scaling based on measured frame times.
-- Browser-exposed device profile estimates (not exact hardware/VRAM detection).
-- WebXR immersive-VR capability check and launch.
-- Local benchmark comparing fixed resolution with adaptive resolution.
-- Responsive control panel and live engine version.
+## Included
+- A stylized 3D virtual room with a desk, monitor, window and decorative controller models.
+- App dock and application launcher.
+- Test Cube and Performance Lab.
+- Browser launcher that opens sites in a normal tab when embedding is unavailable.
+- GitHub shortcut to https://github.com/anyelo888ra-ux.
+- Virtual keyboard shown when an input field receives focus.
+- Desktop movement with WASD and view rotation with Q/E.
+- Fullscreen and WebXR immersive-VR entry when supported.
 
-## Public JavaScript CDN
+## Notes and limitations
+- The room is currently a desktop 3D-styled environment; its decorative controllers are not yet live-tracked hands.
+- Actual stereoscopic VR requires a compatible headset/browser, HTTPS and WebXR support.
+- The browser does not bypass Google, iframe, CORS, login or network restrictions. Sites that block embedding open externally.
+- The 360° Space entry is an early exploration mode, not a full panoramic 360° scene yet.
+- Device profile and FPS are estimates and vary with browser and hardware.
 
-The demo imports the engine as an ES module from jsDelivr:
-
+## Engine CDN
 ```js
 import { NanoXR } from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@main/nanoxr.js';
 ```
 
-This follows the latest commit on `main`. For production apps, prefer a versioned release URL after a GitHub Release exists:
-
-```js
-import { NanoXR } from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@vX.Y.Z/nanoxr.js';
-```
-
-The NanoXR repository's **NanoXR Release** GitHub Action creates version tags/releases and prints the versioned CDN URL. The demo stays on `@main` until a release tag has been published and verified.
-
-## Run locally
-ES modules require HTTP/HTTPS (not a direct `file://` URL):
-
+## Local run
+Serve this folder over HTTP/HTTPS, for example:
 ```bash
 python -m http.server 8000
 ```
-
-Open http://localhost:8000.
-
-## Benchmark notes
-The benchmark is an indicative local comparison, not a universal score. Browser tabs, thermal throttling, power mode and background apps affect results. Run multiple times under similar conditions.
-
-## WebXR
-Immersive VR requires a compatible headset/browser and a secure context (HTTPS or localhost). Desktop 3D mode is not the same as stereoscopic VR.
-
-## License
-MIT. See LICENSE.
