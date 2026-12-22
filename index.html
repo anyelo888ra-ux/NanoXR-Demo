@@ -1,15 +1,21 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="NanoXR OS: habitación virtual, apps y experiencias WebXR."><title>NanoXR OS — Virtual Home</title><link rel="stylesheet" href="./style.css"></head>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14"><meta name="description" content="NanoXR OS: una habitación 3D explorable con WebXR.">
+<title>NanoXR OS — 3D Virtual Home</title><link rel="stylesheet" href="./style.css">
+</head>
 <body>
-<header class="top"><a class="brand" href="./"><b>N</b>NanoXR <small>VIRTUAL HOME</small></a><div class="topright"><span id="engineVersion">ENGINE LOADING</span><button id="fullscreen" title="Pantalla completa">⛶</button></div></header>
-<main class="workspace"><section class="world" id="world" aria-label="Habitación virtual 3D">
-<div class="room"><div class="backwall"></div><div class="leftwall"></div><div class="rightwall"></div><div class="floor"></div><div class="ceiling"></div><div class="window"><div class="citySky"><span class="sun"></span><span class="moon"></span><span class="stars">✦　·　✧　·　✦</span><div class="cityline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="cityLabel">NANOXR CITY · <b id="cityTime">--:--</b></span></div><div class="light"></div><div class="desk"></div><div class="monitor"><div class="pcScreen"><canvas id="scene"></canvas><div class="winDesktop"><div class="winIcons"><button data-open="apps"><b>▦</b>Apps</button><button data-open="browser"><b>🌐</b>Browser</button><button data-open="test"><b>◈</b>Test Cube</button><button data-open="settings"><b>⚙</b>Settings</button><a href="https://github.com/anyelo888ra-ux" target="_blank" rel="noopener"><b>⌘</b>GitHub</a></div><div class="winTaskbar"><span>⊞</span><span>NanoXR PC</span><time id="pcTime">--:--</time></div></div></div></div><div class="bed"><div class="pillow"></div><div class="blanket"></div><div class="bedLeg"></div></div><div class="tvUnit"><div class="television"><div class="tvScreen"><span> NANOXR TV </span><div class="tvGlow"></div></div></div><div class="console"><i></i><b>NX</b></div></div><div class="controller left" aria-label="Controlador izquierdo"><i></i></div><div class="controller right" aria-label="Controlador derecho"><i></i></div></div>
-<div class="hud"><span class="pill" id="status">Preparando habitación…</span><span class="pill" id="fps">FPS —</span><span class="pill" id="clock">Hora local —</span><span class="pill" id="weatherMode">Cielo automático</span><span class="pill" id="vrStatus">VR comprobando…</span></div>
-<nav class="dock" aria-label="Aplicaciones">
-<button data-app="home"><b>⌂</b><small>Inicio</small></button><button data-app="apps"><b>▦</b><small>Apps</small></button><button data-app="browser"><b>◎</b><small>Browser</small></button><button data-app="test"><b>◈</b><small>Test Cube</small></button><button data-app="settings"><b>⚙</b><small>Ajustes</small></button><a href="https://github.com/anyelo888ra-ux" target="_blank" rel="noopener"><b>⌘</b><small>GitHub</small></a><button id="enterVR"><b>🥽</b><small>VR</small></button>
+<main id="stage" aria-label="Mundo 3D NanoXR">
+<canvas id="xrCanvas"></canvas>
+<div class="topbar" id="topbar"><a class="brand" href="./"><b>N</b> NanoXR <small>3D VIRTUAL HOME</small></a><span id="clock">--:--</span></div>
+<div class="hud" id="hud"><span id="status">Creando mundo 3D…</span><span id="fps">FPS —</span><span id="weather">Cielo automático</span><span id="vrStatus">WebXR comprobando…</span></div>
+<nav class="dock" id="dock">
+<button data-app="home">⌂<small>Inicio</small></button><button data-app="apps">▦<small>Apps</small></button><button data-app="browser">◎<small>Browser</small></button><button data-app="test">◈<small>Test Cube</small></button><button data-app="settings">⚙<small>Ajustes</small></button><a href="https://github.com/anyelo888ra-ux" target="_blank" rel="noopener">⌘<small>GitHub</small></a><button id="enterVR">🥽<small>Entrar VR</small></button><button id="hideUI">◉<small>Ocultar UI</small></button>
 </nav>
-<section class="windowPanel" id="panel" aria-live="polite"><div class="panelHead"><strong id="panelTitle">Bienvenido a NanoXR OS</strong><button id="closePanel" aria-label="Cerrar">×</button></div><div id="panelBody" class="panelBody"><p>Tu habitación virtual está lista.</p><p>Abre Aplicaciones para explorar las experiencias disponibles.</p><button class="action" data-open="apps">Abrir aplicaciones</button></div></section>
-</section></main>
-<div class="keyboard" id="keyboard" hidden><div class="keyHead"><span>TECLADO VIRTUAL</span><button id="hideKeyboard">Ocultar</button></div><div class="keys" id="keys"></div></div>
-<footer><span id="footerVersion">NanoXR · cargando…</span><span>PC: WASD para moverte · Q/E para girar · WebXR cuando esté disponible</span></footer>
-<script type="module" src="./app.js"></script></body></html>
+<section id="panel" class="panel" hidden><header><strong id="panelTitle">NanoXR OS</strong><button id="closePanel">×</button></header><div id="panelBody"></div></section>
+<div class="help" id="help">WASD mover · ratón mirar (clic en la escena) · Shift correr · Tab ocultar/mostrar menú · Esc liberar ratón</div>
+<div id="error" class="error" hidden></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
